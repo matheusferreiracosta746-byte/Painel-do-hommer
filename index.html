@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Ben 10 Ultra Performance 🟢</title>
+    <style>
+        :root {
+            --bg-main: #030503;
+            --bg-panel: #090e09;
+            --bg-card: #121a12;
+            --neon-green: #00ff66;
+            --neon-glow: rgba(0, 255, 102, 0.35);
+            --text-color: #ffffff;
+            --text-muted: #5f8067;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Proporção 4:3 Estrita Baseada nas Imagens (480x360) */
+        .omnitrix-box {
+            width: 480px;
+            height: 360px;
+            background-color: var(--bg-panel);
+            border: 2px solid var(--neon-green);
+            border-radius: 8px;
+            box-shadow: 0 0 25px var(--neon-glow);
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        /* Topo com Nome do Painel */
+        .panel-header {
+            background-color: #050805;
+            padding: 8px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 12px;
+            color: var(--text-color);
+            text-shadow: 0 0 6px var(--neon-green);
+            border-bottom: 1px solid rgba(0, 255, 102, 0.25);
+            letter-spacing: 1px;
+        }
+
+        /* Corpo Dividido em Duas Colunas (Inspirado nos Layouts Enviados) */
+        .panel-columns {
+            flex: 1;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            overflow-y: auto;
+        }
+
+        .column-section {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(0, 255, 102, 0.1);
+            border-radius: 6px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .section-title {
+            color: var(--neon-green);
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(0, 255, 102, 0.1);
+            padding-bottom: 4px;
+            margin-bottom: 4px;
+        }
+
+        /* Itens de Configuração (Toggles e Checkboxes) */
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 6px;
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 4px;
+        }
+
+        .item-label {
+            color: var(--text-color);
+            font-size: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Chaves Liga/Desliga */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 28px;
+            height: 16px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-track {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #1a261a;
+            transition: 0.2s;
+            border-radius: 16px;
+        }
+
+        .toggle-track:before {
+            position: absolute;
+            content: "";
+            height: 10px;
+            width: 10px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #ffffff;
+            transition: 0.2s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-track {
+            background-color: var(--neon-green);
+            box-shadow: 0 0 6px var(--neon-green);
+        }
+
+        input:checked + .toggle-track:before {
+            transform: translateX(12px);
+        }
+
+        /* Slider de FOV / Escala */
+        .slider-block {
+            grid-column: span 2;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(0, 255, 102, 0.1);
+            border-radius: 6px;
+            padding: 6px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .slider-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-color);
+            font-size: 10px;
+        }
+
+        .custom-range {
+            width: 100%;
+            accent-color: var(--neon-green);
+            cursor: pointer;
+        }
+
+        /* Alerta de Status Inferior */
+        .status-bar {
+            text-align: center;
+            font-size: 9px;
+            color: var(--text-muted);
+            min-height: 12px;
+            text-transform: uppercase;
+        }
+
+        /* Rodapé com Botões de Ação */
+        .panel-footer {
+            padding: 8px;
+            background-color: #050805;
+            display: flex;
+            gap: 6px;
+            border-top: 1px solid rgba(0, 255, 102, 0.25);
+        }
+
+        .btn {
+            flex: 1;
+            padding: 6px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .btn-inject {
+            background-color: #0e170e;
+            color: #ffffff;
+            border: 1px solid rgba(0, 255, 102, 0.3);
+        }
+
+        .btn-start {
+            background-color: var(--neon-green);
+            color: #000000;
+            box-shadow: 0 0 8px var(--neon-glow);
+        }
+
+        .pulse-active {
+            animation: lightPulse 1s infinite alternate;
+            color: var(--neon-green) !important;
+            border-color: var(--neon-green) !important;
+        }
+
+        @keyframes lightPulse {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="omnitrix-box">
+        <div class="panel-header">
+            PASTA VTS - BEN 10 PRO SETTINGS 👑 120 FPS
+        </div>
+
+        <div class="panel-columns">
+            
+            <div class="column-section">
+                <div class="section-title">Display & Resposta</div>
+                
+                <div class="item-row">
+                    <span class="item-label">Taxa Fixa 120Hz (Xiaomi) 📱</span>
+                    <label class="switch">
+                        <input type="checkbox" class="reset-node">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+
+                <div class="item-row">
+                    <span class="item-label">Sincronização Estável 120 FPS 👾</span>
+                    <label class="switch">
+                        <input type="checkbox" class="reset-node">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+
+                <div class="item-row">
+                    <span class="item-label">Sensibilidade de Toque 200X ⚡</span>
+                    <label class="switch">
+                        <input type="checkbox" class="reset-node">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+
+                <div class="item-row">
+                    <span class="item-label">Otimização de Latência Wi-Fi 🌐</span>
+                    <label class="switch">
+                        <input type="checkbox" class="reset-node">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="column-section">
+                <div class="section-title">Precisão & Filtros</div>
+
+                <div class="item-row">
+                    <span class="item-label">Precisão Absoluta Mira 2X 🎯</span>
+                    <label class="switch">
+                        <input type="checkbox" class="reset-node">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+
+                <div class="item-row">
+                    <span class="item-label">Estabilização Dinâmica Mira 4X 🔭</span>
+                    <label class="switch">
+                        <input type="checkbox" class="reset-node">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+
+                <div class="item-row">
+                    <span class="item-label">Otimização Estrita de Ping (1-12ms) 📉</span>
+                    <label class="switch">
+                        <input type="checkbox" class="reset-node">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+
+                <div class="item-row">
+                    <span class="item-label">Filtros de Interface Tridimensionais 🏆</span>
+                    <label class="switch">
+                        <input type="checkbox" class="reset-node">
+                        <span class="toggle-track"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="slider-block">
+                <div class="slider-meta">
+                    <span>Ajuste de FOV Geral (Campo de Visão)</span>
+                    <span id="fov-display">90</span>
+                </div>
+                <input type="range" min="1" max="360" value="90" class="custom-range" id="fov-slider">
+            </div>
+
+            <div class="slider-block" style="grid-column: span 2; padding: 2px; background: transparent; border: none;">
+                <div class="status-bar" id="status-display">Status: Pronto para Otimizar</div>
+            </div>
+        </div>
+
+        <div class="panel-footer">
+            <button class="btn btn-inject" id="btn-injector">Injetar</button>
+            <button class="btn btn-start" onclick="alert('Iniciando Free Fire Max com configurações de tela ativas!')">Iniciar Free Fire Max</button>
+        </div>
+    </div>
+
+    <script>
+        const fovSlider = document.getElementById('fov-slider');
+        const fovDisplay = document.getElementById('fov-display');
+        const statusDisplay = document.getElementById('status-display');
+        const btnInjector = document.getElementById('btn-injector');
+        const resetNodes = document.querySelectorAll('.reset-node');
+
+        // Função para redefinir o status a cada alteração
+        function acionarResetVisual(motivo) {
+            statusDisplay.innerText = `Status Redefinido por: ${motivo}`;
+            statusDisplay.style.color = "#ff4d4d";
+            
+            setTimeout(() => {
+                statusDisplay.innerText = "Status: Aguardando Nova Injeção";
+                statusDisplay.style.color = "var(--text-muted)";
+            }, 1500);
+        }
+
+        // Listener do Slider
+        fovSlider.addEventListener('input', (e) => {
+            fovDisplay.innerText = e.target.value;
+            acionarResetVisual('Ajuste de FOV');
+        });
+
+        // Listeners das Caixas de Seleção
+        resetNodes.forEach(node => {
+            node.addEventListener('change', () => {
+                acionarResetVisual('Modificação de Função');
+            });
+        });
+
+        // Animação Simulada do Botão Injetar
+        btnInjector.addEventListener('click', () => {
+            btnInjector.disabled = true;
+            btnInjector.classList.add('pulse-active');
+            btnInjector.innerText = "Injetando códigos...";
+            statusDisplay.innerText = "Sincronizando parâmetros de hardware...";
+            statusDisplay.style.color = "var(--neon-green)";
+
+            setTimeout(() => {
+                btnInjector.innerText = "Códigos injetados com sucesso";
+                btnInjector.classList.remove('pulse-active');
+                statusDisplay.innerText = "Configurações aplicadas com sucesso!";
+                
+                setTimeout(() => {
+                    btnInjector.disabled = false;
+                    btnInjector.innerText = "Injetar";
+                }, 2000);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
